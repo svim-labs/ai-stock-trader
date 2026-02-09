@@ -1,0 +1,29 @@
+[project]
+name = "ai-stock-trader"
+version = "0.1.0"
+description = "AI Stock Trading Agent using MCP"
+requires-python = ">=3.11"
+dependencies = [
+    "mcp>=1.0.0",
+    "litellm>=1.50.0",
+    "python-dotenv>=1.0.0",
+    "rich>=13.7.0",
+    "httpx>=0.27.0",
+    "httpx-sse>=0.4.0",
+    "eth-account>=0.10.0",  # For Ethereum address derivation and transaction signing
+    "base58>=2.1.1",  # For Solana address encoding
+    "solders>=0.25.0",  # For Solana transaction signing (optional, has fallback)
+]
+
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+packages = ["src"]
+
+[tool.setuptools.package-dir]
+"" = "."
+
+[project.scripts]
+stock-trader = "src.main:main"
